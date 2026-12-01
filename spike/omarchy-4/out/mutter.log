@@ -1,0 +1,13 @@
+libmutter-Message: 22:15:40.150: Running Mutter (using mutter 50.1) as a Wayland display server
+libmutter-Message: 22:15:40.274: Added device '/dev/dri/renderD129' (amdgpu) using no mode setting.
+libmutter-Message: 22:15:40.298: Added device '/dev/dri/renderD128' (i915) using no mode setting.
+libmutter-Message: 22:15:40.299: Created gbm renderer for '/dev/dri/renderD129'
+libmutter-Message: 22:15:40.300: Created gbm renderer for '/dev/dri/renderD128'
+libmutter-Message: 22:15:40.300: Boot VGA GPU /dev/dri/renderD129 selected as primary
+** Message: 22:15:40.303: Obtained a high priority EGL context
+libmutter-Message: 22:15:40.318: Added virtual monitor Meta-0
+libmutter-Message: 22:15:40.319: Using Wayland display name 'wayland-0'
+
+(mutter:2287): mutter-WARNING **: 22:15:40.321: Failed to acquire org.freedesktop.locale1 proxy: Could not connect: No such file or directory
+
+(mutter:2287): libmutter-WARNING **: 22:15:40.321: Failed to connect to colord daemon: Could not connect: No such file or directory

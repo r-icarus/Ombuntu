@@ -1,0 +1,22 @@
+[32m  INFO[0m: Launching config: "/home/spike/.local/share/omarchy/shell/shell.qml"
+[33m  WARN[0m: Unrecognized pragma "OmarchyLoadPatch"
+[32m  INFO[0m: Shell ID: "2dce4b9da718648de913c28d7ae3c970" Path ID "2dce4b9da718648de913c28d7ae3c970"
+[32m  INFO[0m: Saving logs to "/run/user/1000/quickshell/by-id/ca2ai0ept/log.qslog"
+[34m DEBUG[97m qml[0m: omarchy-shell paths omarchyPath=/home/spike/.local/share/omarchy shellDir=/home/spike/.local/share/omarchy/shell firstPartyPluginsDir=/home/spike/.local/share/omarchy/shell/plugins defaultsPath=/home/spike/.local/share/omarchy/config/omarchy/shell.json userConfigPath=/home/spike/.config/omarchy/shell.json
+[32m  INFO[0m: Configuration Loaded
+[33m  WARN[97m quickshell.service.upower[0m: Could not connect to DBus. UPower service will not work.
+[33m  WARN[97m quickshell.service.powerprofiles[0m: Could not connect to DBus. PowerProfiles services will not work.
+[34m DEBUG[97m qml[0m: omarchy idle 2026-12-01T22:15:47.744Z service-ready
+[W][22:15:47.748886] pw.conf      | [          conf.c: 1182 try_load_conf()] can't load config client.conf: No such file or directory
+[E][22:15:47.748893] pw.conf      | [          conf.c: 1215 pw_conf_load_conf_for_context()] can't load config client.conf: No such file or directory
+[31m ERROR[97m quickshell.service.pipewire.loop[0m: Failed to create pipewire context.
+[33m  WARN[97m quickshell.bluetooth[0m: Could not connect to DBus. Bluetooth integration is not available.
+[33m  WARN[97m quickshell.network.networkmanager[0m: Could not connect to DBus. NetworkManager backend will not work.
+[31m ERROR[97m quickshell.network[0m: Network will not work. Could not find an available backend.
+[33m  WARN[97m scene[0m: QML QQuickImage* at file:///home/spike/.local/share/omarchy/shell/plugins/dock/DockWindow.qml[498:5]: Error decoding: file:///usr/share/icons/hicolor/scalable/apps/foot.svg: Unsupported image format
+[33m  WARN[97m quickshell.service.polkit.listener[0m: failed to create subject for listener: No session for pid 2964
+[33m  WARN[97m quickshell.service.polkit[0m: failed to register listener on path "/org/omarchy/PolkitAgent"
+[34m DEBUG[97m qml[0m: omarchy idle 2026-12-01T22:15:47.891Z stay-awake: disabled state-file
+[34m DEBUG[97m qml[0m: omarchy idle 2026-12-01T22:15:47.964Z idle-monitor: active
+[33m  WARN[97m scene[0m: QML QQuickImage* at file:///home/spike/.local/share/omarchy/shell/plugins/dock/DockWindow.qml[498:5]: Error decoding: file:///usr/share/icons/hicolor/scalable/apps/foot.svg: Unsupported image format
+[33m  WARN[97m scene[0m: QML FileView at file:///home/spike/.local/share/omarchy/shell/plugins/image-picker/ImagePicker.qml[456:3]: Read of /home/spike/.local/state/omarchy/current/theme.name failed: File does not exist.

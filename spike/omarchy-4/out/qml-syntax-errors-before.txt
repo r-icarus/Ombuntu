@@ -1,0 +1,5 @@
+./Ui/PopupCard.qml:97:9: id declarations are only allowed in objects
+./plugins/background/Background.qml:393:13: Expected token `identifier'
+./plugins/bar/Bar.qml:1878:13: id declarations are only allowed in objects
+./services/BackgroundIntro.qml:307:15: Expected token `identifier'
+timeout: ./plugins/panels/network/Panel.qml

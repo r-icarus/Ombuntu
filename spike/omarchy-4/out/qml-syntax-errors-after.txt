@@ -1,0 +1,3 @@
+./Ui/PopupCard.qml:97:9: id declarations are only allowed in objects
+./plugins/bar/Bar.qml:1878:13: id declarations are only allowed in objects
+timeout: ./plugins/panels/network/Panel.qml

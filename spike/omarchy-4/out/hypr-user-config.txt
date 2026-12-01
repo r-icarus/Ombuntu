@@ -1,0 +1,7 @@
+autostart.lua
+bindings.lua
+hyprland.lua
+input.lua
+looknfeel.lua
+monitors.lua
+xdph.conf

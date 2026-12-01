@@ -1,0 +1,22 @@
+{
+    "branch": "",
+    "commit": "11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947",
+    "version": "0.57.2",
+    "dirty": false,
+    "commit_message": "VERSION: bump to 0.57.2",
+    "commit_date": "Mon Nov 9 12:05:46 2026",
+    "tag": "v0.57.2",
+    "commits": "8015",
+    "buildAquamarine": "0.16.0",
+    "buildHyprlang": "0.6.8",
+    "buildHyprutils": "0.14.4",
+    "buildHyprcursor": "0.1.14",
+    "buildHyprgraphics": "0.7.0",
+    "systemAquamarine": "unknown",
+    "systemHyprlang": "unknown",
+    "systemHyprutils": "unknown",
+    "systemHyprcursor": "unknown",
+    "systemHyprgraphics": "unknown",
+    "abiHash": "11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947_aq_0.16_hu_0.14_hg_0.7_hc_0.1_hlg_0.6",
+    "flags": []
+}

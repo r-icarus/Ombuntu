@@ -1,0 +1,72 @@
+# Phase 0 spike: does Omarchy 4.5 ("Quattro") run on Ubuntu 26.04 with
+#   - Hyprland 0.57.2 from ppa:cppiber/hyprland (signing key fingerprint-pinned)
+#   - Quickshell 0.3.2 from sha256-pinned DankLinux pool .debs (no apt repo added)
+#   - Omarchy v4.5.0 as a sha256-pinned source tarball (spike only; the real
+#     installer keeps Ombuntu's git clone + commit pin)
+# Nesting host: Ubuntu's own mutter 50 headless (scaffolding for the container run
+# only; weston 14 / sway 1.11 advertise protocol versions aquamarine 0.16 rejects).
+# qt6-declarative-dev-tools is only for `qmllint` (shell QML syntax scan).
+# Runs in rootless podman. Nothing here touches the host.
+FROM docker.io/library/ubuntu:26.04
+ARG CODENAME=resolute
+ENV DEBIAN_FRONTEND=noninteractive
+
+# 1. Base tooling, Qt6/QML runtime modules the Omarchy shell imports, software GL.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      ca-certificates curl gnupg git jq socat python3 dbus dbus-user-session sudo \
+      fonts-dejavu-core fonts-noto-core fonts-noto-color-emoji \
+      libgl1-mesa-dri libegl1 libgles2 libglx-mesa0 \
+      qt6-wayland libqt6core6t64 libqt6qml6 libqt6quick6 libqt6svg6 libqt6multimedia6 \
+      qml6-module-qtquick-controls qml6-module-qtquick-layouts qml6-module-qtquick-window \
+      qml6-module-qtquick-templates qml6-module-qtqml-workerscript \
+      qml6-module-qtquick-effects qml6-module-qtquick-shapes \
+      foot brightnessctl pamixer playerctl xdg-desktop-portal xdg-desktop-portal-gtk \
+      inotify-tools qt6-declarative-dev-tools grim \
+      mutter \
+    && rm -rf /var/lib/apt/lists/*
+
+# 2. Hyprland 0.57.2 stack from ppa:cppiber/hyprland, key verified by fingerprint
+#    before apt is allowed to see the repository.
+RUN set -eu; \
+    curl -fsSL -o /tmp/cppiber.asc "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0xA54D23B62FF3FCC76EFF71E8FDBAAA1CF0CCF48E"; \
+    gpg --dearmor --yes -o /etc/apt/keyrings/cppiber-hyprland.gpg /tmp/cppiber.asc; \
+    fpr=$(gpg --show-keys --with-colons /etc/apt/keyrings/cppiber-hyprland.gpg | awk -F: '/^fpr/{print $10; exit}'); \
+    [ "$fpr" = "A54D23B62FF3FCC76EFF71E8FDBAAA1CF0CCF48E" ] || { echo "PPA key fingerprint mismatch: $fpr" >&2; exit 1; }; \
+    echo "deb [signed-by=/etc/apt/keyrings/cppiber-hyprland.gpg] https://ppa.launchpadcontent.net/cppiber/hyprland/ubuntu ${CODENAME} main" \
+      > /etc/apt/sources.list.d/cppiber-hyprland.list; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends \
+      hyprland hyprpolkitagent hyprpicker hyprland-guiutils xdg-desktop-portal-hyprland uwsm; \
+    rm -rf /var/lib/apt/lists/* /tmp/cppiber.asc
+
+# 3. Quickshell 0.3.2 + libcpptrace: direct pool URLs, sha256-verified, apt resolves
+#    the Qt deps from Ubuntu's own archive (pins shared with r-icarus/omarchy-debian).
+RUN set -eu; cd /tmp; \
+    curl -fsSL --retry 3 --retry-all-errors -O https://ppa.launchpadcontent.net/avengemedia/danklinux/ubuntu/pool/main/q/quickshell/quickshell_0.3.2ppa1_amd64.deb; \
+    curl -fsSL --retry 3 --retry-all-errors -O https://ppa.launchpadcontent.net/avengemedia/danklinux/ubuntu/pool/main/c/cpptrace/libcpptrace_1.0.4ppa8_amd64.deb; \
+    echo "7d2d7ba66749e7a119db94507f8fef97d563e3bd118006e929a7f24a58878394  quickshell_0.3.2ppa1_amd64.deb" | sha256sum -c -; \
+    echo "bfff5e0fa7e930d373887d24314700a34689313bc01bf7e923ed9539c1e5086b  libcpptrace_1.0.4ppa8_amd64.deb" | sha256sum -c -; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends ./quickshell_0.3.2ppa1_amd64.deb ./libcpptrace_1.0.4ppa8_amd64.deb; \
+    rm -rf /var/lib/apt/lists/* /tmp/*.deb
+
+# 4. Omarchy v4.5.0 at the standard Ombuntu path.
+RUN set -eu; mkdir -p /home/spike/.local/share/omarchy; cd /tmp; \
+    curl -fsSL --retry 3 --retry-all-errors -o omarchy.tar.gz https://github.com/omacom/omarchy/archive/refs/tags/v4.5.0.tar.gz; \
+    echo "ec52106ab49023068a4eef1c6e3f2f5210982d10f5427b6d9f1afdba3e67fd76  omarchy.tar.gz" | sha256sum -c -; \
+    tar -xzf omarchy.tar.gz --strip-components=1 -C /home/spike/.local/share/omarchy; \
+    rm -f omarchy.tar.gz
+
+# 5. Non-root user (Hyprland refuses to run as root) with a writable runtime dir.
+#    ubuntu:26.04 already has uid/gid 1000 ("ubuntu"); rename it so keep-id still maps to 1000.
+RUN set -eu; usermod -l spike -d /home/spike ubuntu; groupmod -n spike ubuntu; \
+    cp -a /etc/skel/. /home/spike/; \
+    echo "spike ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/spike; chmod 440 /etc/sudoers.d/spike; \
+    mkdir -p /run/user/1000 && chown 1000:1000 /run/user/1000 && chmod 700 /run/user/1000; \
+    chown -R 1000:1000 /home/spike
+COPY --chown=0:0 spike.sh /usr/local/bin/spike.sh
+RUN chmod 755 /usr/local/bin/spike.sh
+USER 1000:1000
+ENV HOME=/home/spike
+WORKDIR /home/spike
+CMD ["/usr/local/bin/spike.sh"]

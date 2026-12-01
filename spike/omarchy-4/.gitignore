@@ -1,0 +1,7 @@
+# Driver logs duplicate report.md; headless-attempts/ archives earlier spike runs (weston,
+# GPU-less, hung qmllint) kept locally for reference, not tracked.
+out/build.log
+out/run.log
+out/run-driver.log
+out/headless-attempts/
+out/grim.err
